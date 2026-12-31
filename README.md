@@ -2,24 +2,28 @@
 
 [Renovate](https://docs.renovatebot.com/) の設定のうち、どのリポジトリでも同じ部分を置く場所。
 
-| preset                                     | 中身                                                                                                             |
-| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
-| `github>Xantibody/renovate-config`         | 土台。`config:recommended`、`chore` のコミット、月曜の朝（東京時間）、`dependencies` ラベル、`flake.lock` の更新 |
-| `github>Xantibody/renovate-config:grouped` | flake の入力と GitHub Actions を、それぞれ 1 本の PR にまとめる                                                  |
+- 依存ごとに PR を 1 本出す
+- major 以外は、CI が全部緑になったら Renovate が自動で merge する
+- 公開から 3 日待つ。公開日の無いもの（lock ファイルの作り直しなど）は待たない
+- `flake.lock` は毎週月曜にまとめて更新する
 
 ## 使い方
 
-リポジトリの `renovate.json5` に書く。
+リポジトリの `renovate.json5` に書く。PR で走る CI があることが前提で、CI が 1 つも無いと自動の merge は起きない。
 
 ```json5
 {
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
-  extends: ["github>Xantibody/renovate-config", "github>Xantibody/renovate-config:grouped"],
+  extends: ["github>Xantibody/renovate-config"],
 }
 ```
 
-- 1 依存 1 PR にしたいリポジトリは `grouped` を外す
-- そのリポジトリだけの設定は、同じファイルに続けて書く。同じ項目はリポジトリ側が勝ち、`packageRules` は preset の規則の後ろに足される
+そのリポジトリだけの設定は、同じファイルに続けて書く。同じ項目はリポジトリ側が勝ち、`packageRules` は preset の規則の後ろに足される。書くのは次のようなもの。
+
+- 同じ版でないと動かない依存を 1 本の PR にする（`groupName`）
+- CI が検査しない依存は、人が見てから入れる（`automerge: false`）
+
+`github>Xantibody/renovate-config:grouped` は前の形で、使うリポジトリが無くなったら消す。
 
 ## 直すとき
 
