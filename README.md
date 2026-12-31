@@ -23,8 +23,6 @@
 - 同じ版でないと動かない依存を 1 本の PR にする（`groupName`）
 - CI が検査しない依存は、人が見てから入れる（`automerge: false`）
 
-`github>Xantibody/renovate-config:grouped` は前の形で、使うリポジトリが無くなったら消す。
-
 ## 直すとき
 
 Renovate は main にある preset を読む。main に入れた変更は、使っている全部のリポジトリに次の実行から効く。先に検証する。CI も同じコマンドを回す。
