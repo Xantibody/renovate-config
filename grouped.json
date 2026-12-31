@@ -1,0 +1,15 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "One PR a week for the flake inputs and one for the actions. Use it on top of the default preset.",
+  "packageRules": [
+    {
+      "description": "Flake inputs follow branches, so each one is a digest bump every week; one PR for all.",
+      "matchManagers": ["nix"],
+      "groupName": "flake inputs"
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "groupName": "github actions"
+    }
+  ]
+}
