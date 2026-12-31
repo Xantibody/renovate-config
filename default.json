@@ -1,0 +1,14 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": [
+    "The settings every repository starts from. How updates are grouped and merged is left to the repository.",
+    "The Mend app installed on all repositories starts silent (dryRun=lookup) and opens neither PRs nor the dependency dashboard; mode undoes that.",
+    "The nix manager is beta and off by default; it is what tracks flake.lock."
+  ],
+  "extends": ["config:recommended", ":semanticCommitTypeAll(chore)"],
+  "mode": "full",
+  "timezone": "Asia/Tokyo",
+  "schedule": ["before 6am on monday"],
+  "labels": ["dependencies"],
+  "nix": { "enabled": true }
+}
