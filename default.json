@@ -1,21 +1,36 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": [
-    "The settings every repository starts from. How updates are grouped and merged is left to the repository.",
+    "The settings every repository starts from: one PR per dependency, and everything but a major merges itself once CI is green.",
     "The Mend app installed on all repositories starts silent (dryRun=lookup) and opens neither PRs nor the dependency dashboard; mode undoes that.",
-    "The nix manager is beta and off by default. An input with no rev in flake.nix only moves through lockFileMaintenance, which is off by default too; it is on for nix alone, so no other lock file is rebuilt."
+    "GitHub's own auto-merge waits only for required checks, and a private repository on the Free plan cannot have any. With platformAutomerge off, Renovate merges and waits for every check.",
+    "Nobody reads these PRs, so a new release waits three days, while npm can still withdraw it. Lock file maintenance and flake inputs have no release date; with the default timestamp-required they would wait forever.",
+    "The nix manager is beta and off by default. An input with no rev in flake.nix only moves through lockFileMaintenance, which is off by default too; it is on for nix alone, so no other lock file is rebuilt. It gets all of Monday, because the hosted app can miss a window of a few hours."
   ],
   "extends": ["config:recommended", ":semanticCommitTypeAll(chore)"],
   "mode": "full",
   "timezone": "Asia/Tokyo",
-  "schedule": ["before 6am on monday"],
+  "schedule": ["before 6am"],
   "labels": ["dependencies"],
+  "platformAutomerge": false,
+  "minimumReleaseAge": "3 days",
+  "minimumReleaseAgeBehaviour": "timestamp-optional",
+  "postUpdateOptions": ["gomodTidy"],
   "nix": {
     "enabled": true,
     "lockFileMaintenance": {
       "enabled": true,
-      "schedule": ["before 6am on monday"],
+      "schedule": ["* * * * 1"],
+      "branchTopic": "flake-inputs",
       "commitMessageAction": "Update flake inputs"
     }
-  }
+  },
+  "packageRules": [
+    {
+      "description": "auto would squash; every PR in these repositories goes in as a merge commit.",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest", "lockFileMaintenance"],
+      "automerge": true,
+      "automergeStrategy": "merge-commit"
+    }
+  ]
 }
