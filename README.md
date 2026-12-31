@@ -15,8 +15,13 @@
 {
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
   extends: ["github>Xantibody/renovate-config"],
+  mode: "full",
 }
 ```
+
+`mode: "full"` を書いたリポジトリだけで動く。書かないと、Renovate は調べるだけで PR も Dashboard も出さない。
+
+preset の側には `mode` を書かない。Renovate は `renovate-config` という名前のリポジトリを特別に扱い、設定ファイルの無いリポジトリにも同じ持ち主の `default.json` を当てる。ここに書くと、持っている全部のリポジトリで動き出す。
 
 そのリポジトリだけの設定は、同じファイルに続けて書く。同じ項目はリポジトリ側が勝ち、`packageRules` は preset の規則の後ろに足される。書くのは次のようなもの。
 
