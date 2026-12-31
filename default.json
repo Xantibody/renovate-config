@@ -2,13 +2,12 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": [
     "The settings every repository starts from: one PR per dependency, and everything but a major merges itself once CI is green.",
-    "The Mend app installed on all repositories starts silent (dryRun=lookup) and opens neither PRs nor the dependency dashboard; mode undoes that.",
+    "No mode here, on purpose. Renovate applies the default preset of a repository named renovate-config to every repository of the same owner that has no config of its own, so mode: full here wakes all of them. A repository that wants updates sets it in its own config.",
     "GitHub's own auto-merge waits only for required checks, and a private repository on the Free plan cannot have any. With platformAutomerge off, Renovate merges and waits for every check.",
     "Nobody reads these PRs, so a new release waits three days, while npm can still withdraw it. Lock file maintenance and flake inputs have no release date; with the default timestamp-required they would wait forever.",
     "The nix manager is beta and off by default. An input with no rev in flake.nix only moves through lockFileMaintenance, which is off by default too; it is on for nix alone, so no other lock file is rebuilt. It gets all of Monday, because the hosted app can miss a window of a few hours."
   ],
   "extends": ["config:recommended", ":semanticCommitTypeAll(chore)"],
-  "mode": "full",
   "timezone": "Asia/Tokyo",
   "schedule": ["before 6am"],
   "labels": ["dependencies"],
