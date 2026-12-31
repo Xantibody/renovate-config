@@ -3,12 +3,19 @@
   "description": [
     "The settings every repository starts from. How updates are grouped and merged is left to the repository.",
     "The Mend app installed on all repositories starts silent (dryRun=lookup) and opens neither PRs nor the dependency dashboard; mode undoes that.",
-    "The nix manager is beta and off by default; it is what tracks flake.lock."
+    "The nix manager is beta and off by default. An input with no rev in flake.nix only moves through lockFileMaintenance, which is off by default too; it is on for nix alone, so no other lock file is rebuilt."
   ],
   "extends": ["config:recommended", ":semanticCommitTypeAll(chore)"],
   "mode": "full",
   "timezone": "Asia/Tokyo",
   "schedule": ["before 6am on monday"],
   "labels": ["dependencies"],
-  "nix": { "enabled": true }
+  "nix": {
+    "enabled": true,
+    "lockFileMaintenance": {
+      "enabled": true,
+      "schedule": ["before 6am on monday"],
+      "commitMessageAction": "Update flake inputs"
+    }
+  }
 }
